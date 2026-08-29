@@ -1,57 +1,174 @@
-import React from 'react'
-import LinkedInIcon from "@material-ui/icons/LinkedIn";
-import EmailIcon from "@material-ui/icons/Email";
-import GithubIcon from "@material-ui/icons/GitHub";
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  LinkedInIcon,
+  EmailIcon,
+  GithubIcon,
+  ArrowForwardIcon,
+  PlaceIcon,
+} from "../components/Icons";
+import { PROFILE, STATS, SKILL_GROUPS, ODOO_VERSIONS } from "../helpers/profile";
+import { ProjectList } from "../helpers/ProjectList";
+import ProjectItem from "../components/ProjectItem";
 import "../styles/Home.css";
+
+const featured = ProjectList.filter((project) => project.featured).slice(0, 3);
 
 function Home() {
   return (
-    <div className='home'> 
-    <div className='about'>
-      <h2>Hi, I'm Muhammad Rizky Gaez</h2>
-      <div className='prompt'>
-        <p>I am an eighth-semester student who is interested in programming, especially in Python as a Software Programmer or Back End Developer. </p>
-        <div className='socialMedia'>
-        <a href='https://www.linkedin.com/in/muhammad-rizky-gaez-743022166/'target="_blank" rel="noreferrer"><LinkedInIcon/></a>
-        <a href='https://mail.google.com/mail/u/0/#inbox?compose=VpCqJKjFxfpSfWGczBGQpPxtQFkztLsvRmXjfmntSkJxZcszqQkmRXJFckQKdgksdxdpGPV'target="_blank" rel="noreferrer"><EmailIcon/></a>
-        <a href='https://github.com/Sherdderz'target="_blank" rel="noreferrer"><GithubIcon/></a>
+    <main className="page home">
+      {/* Hero ------------------------------------------------------------ */}
+      <section className="hero rise">
+        <div className="hero-copy">
+          <span className="eyebrow">
+            <span className="status-dot" /> Open to opportunities
+          </span>
+          <h1>
+            Hi, I am <span className="gradient-text">{PROFILE.name}</span>
+          </h1>
+          <h2 className="hero-role">{PROFILE.role}</h2>
+          <p className="hero-objective">{PROFILE.objective}</p>
+
+          <div className="hero-meta">
+            <span className="tag">
+              <PlaceIcon size={15} style={{ marginRight: 6 }} />
+              {PROFILE.location}
+            </span>
+            <span className="tag tag-accent">Odoo 12 - 19</span>
+            <span className="tag">Python - PostgreSQL - Flutter</span>
+          </div>
+
+          <div className="hero-actions">
+            <Link className="btn btn-primary" to="/projects">
+              View my work <ArrowForwardIcon size={18} />
+            </Link>
+            <a className="btn btn-ghost" href={`mailto:${PROFILE.email}`}>
+              Get in touch
+            </a>
+          </div>
+
+          <div className="hero-social">
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon />
+            </a>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GithubIcon />
+            </a>
+            <a href={`mailto:${PROFILE.email}`} aria-label="Email">
+              <EmailIcon />
+            </a>
+          </div>
         </div>
-      </div>
-    </div>
-    <div className='skills'>
-      <h1>Skills</h1>
-      <ol className='list'>
-        <li className='item'>
-          <h2>English</h2>
-          <span>I can understand English and capable to write and speak smoothly. I always practice my English by selling goods and services internationally, mostly when I'm doing transactions with buyers I'll use English to communicate.</span>
-        </li>
-        <li className='item'>
-          <h2>Programming</h2>
-          <span>I've learned a lot of programming languages such as HTML, CSS, JavaScript, Python, Java, C#, and LUA. 
-            For HTML, CSS, and JavaScript I use it to create a simple website called Helmify E-Commerce, 
-            YArts to post your own picture, and also this portfolio website using ReactJs framework. 
-            For Python, I was an intern at PT Hashmicro Solusi Indonesia as Software Programmer to create, edit, and debug a module using Odoo framework.
-            I've also created a simple credit calculation android application using Android Studio with Java language, and for C# I use it to create a simple endless runner 
-            game using Unity. And last but not least is LUA, I created a simple cheat script for Naruto x Boruto Ninja Voltage android game to make the character immortal.</span>
-        </li>
-        <li className='item'>
-          <h2>Salesperson</h2>
-          <span>
-          I've been a salesperson on global marketplace from 2021 until now, and also I've been promoted become forum moderator because of 
-          170+ items sold and having good positive feedback. The item that I'm selling is mostly game account.
-          </span>
-        </li>
-        <li className='item'>
-          <h2>Microsoft Office</h2>
-          <span>
-          I've been a salesperson on global marketplace from 2021 until now, and also I've been promoted become forum moderator because of 
-          170+ items sold and having good positive feedback. The item that I'm selling is mostly game account.
-          </span>
-        </li>
-      </ol>
-    </div>
-    </div>
-  )
+
+        <aside className="hero-card card">
+          <div className="hero-card-header">
+            <span className="dots">
+              <i /> <i /> <i />
+            </span>
+            <span>currently.py</span>
+          </div>
+          <div className="hero-card-body">
+            <p className="mono">
+              <span className="k">role</span> = <span className="s">"Odoo Developer"</span>
+              <br />
+              <span className="k">company</span> ={" "}
+              <span className="s">"PT. Central Proteina Prima Tbk"</span>
+              <br />
+              <span className="k">since</span> = <span className="s">"October 2025"</span>
+              <br />
+              <span className="k">focus</span> = [
+              <br />
+              &nbsp;&nbsp;<span className="s">"WMS + SAP Integration"</span>,
+              <br />
+              &nbsp;&nbsp;<span className="s">"Outsourcing &amp; Payroll ERP"</span>,
+              <br />
+              &nbsp;&nbsp;<span className="s">"Tagging &amp; Plan Maintenance"</span>,
+              <br />
+              ]
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      {/* Stats ------------------------------------------------------------ */}
+      <section className="stats">
+        {STATS.map((stat) => (
+          <div className="stat card" key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </section>
+
+      {/* Odoo versions ---------------------------------------------------- */}
+      <section className="odoo-section">
+        <div className="section-heading">
+          <span className="eyebrow">Odoo track record</span>
+          <h1>Versions I have shipped on</h1>
+          <p>
+            From Odoo 12 Community during my internship to Odoo 19 on Odoo.sh in
+            production today, across Community, Enterprise, and hosted deployments.
+          </p>
+        </div>
+
+        <div className="odoo-grid">
+          {ODOO_VERSIONS.map((item) => (
+            <div className="odoo-card card" key={`${item.version}-${item.company}`}>
+              <strong>{item.version}</strong>
+              <span className="odoo-edition">{item.edition}</span>
+              <span className="odoo-company">{item.company}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills ----------------------------------------------------------- */}
+      <section className="skills-section">
+        <div className="section-heading">
+          <span className="eyebrow">What I do</span>
+          <h1>Skills &amp; expertise</h1>
+          <p>
+            The stack behind the ERP systems, integrations, and mobile apps I deliver.
+          </p>
+        </div>
+
+        <div className="skills-grid">
+          {SKILL_GROUPS.map((group) => (
+            <article className="skill-card card" key={group.title}>
+              <h3>{group.title}</h3>
+              <p>{group.body}</p>
+              <div className="skill-tags">
+                {group.items.map((item) => (
+                  <span className="tag" key={item}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured projects ------------------------------------------------ */}
+      <section className="featured-section">
+        <div className="section-heading">
+          <span className="eyebrow">Selected work</span>
+          <h1>Featured projects</h1>
+          <p>A few systems that are running in production right now.</p>
+        </div>
+
+        <div className="featured-grid">
+          {featured.map((project) => (
+            <ProjectItem key={project.id} project={project} />
+          ))}
+        </div>
+
+        <Link className="btn btn-ghost featured-cta" to="/projects">
+          See all projects <ArrowForwardIcon size={18} />
+        </Link>
+      </section>
+    </main>
+  );
 }
 
-export default Home
+export default Home;

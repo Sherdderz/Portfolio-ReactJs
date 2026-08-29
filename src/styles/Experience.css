@@ -1,0 +1,114 @@
+.experience .vertical-timeline::before {
+  background: var(--border-strong);
+}
+
+.experience .vertical-timeline-element-title {
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+
+.experience .vertical-timeline-element-subtitle {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--accent);
+  margin: 0;
+}
+
+.experience .vertical-timeline-element-date {
+  color: var(--text-muted);
+  font-weight: 650;
+  font-size: 0.86rem !important;
+}
+
+.timeline-location {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--text-faint);
+}
+
+.timeline-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.timeline-points {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.timeline-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Other roles ------------------------------------------------------------- */
+
+.side-roles {
+  margin-top: 56px;
+}
+
+.side-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.side-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.side-date {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.side-card h3 {
+  font-size: 1.02rem;
+}
+
+.side-location {
+  font-size: 0.83rem;
+  color: var(--text-faint);
+}
+
+.side-card p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1170px) {
+  .experience .vertical-timeline-element-date {
+    color: var(--text-faint);
+  }
+}
