@@ -5,6 +5,7 @@ export const PROFILE = {
   email: "rizkygaez@gmail.com",
   linkedin: "https://id.linkedin.com/in/muhammad-rizky-gaez-743022166",
   github: "https://github.com/Sherdderz",
+  cv: `${process.env.PUBLIC_URL}/CV-Muhammad-Rizky-Gaez.pdf`,
   instagram: "https://www.instagram.com/rizkygaez/",
   facebook: "https://www.facebook.com/gaezrizky/",
   objective:

@@ -58,6 +58,12 @@ export const ArrowBackIcon = (props) => (
   </Svg>
 );
 
+export const DownloadIcon = (props) => (
+  <Svg {...props}>
+    <path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15" />
+  </Svg>
+);
+
 export const SearchIcon = (props) => (
   <Svg {...props}>
     <circle cx="11" cy="11" r="6.5" />

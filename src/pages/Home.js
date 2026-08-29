@@ -6,6 +6,7 @@ import {
   GithubIcon,
   ArrowForwardIcon,
   PlaceIcon,
+  DownloadIcon,
 } from "../components/Icons";
 import { PROFILE, STATS, SKILL_GROUPS, ODOO_VERSIONS } from "../helpers/profile";
 import { ProjectList } from "../helpers/ProjectList";
@@ -42,6 +43,15 @@ function Home() {
             <Link className="btn btn-primary" to="/projects">
               View my work <ArrowForwardIcon size={18} />
             </Link>
+            <a
+              className="btn btn-ghost"
+              href={PROFILE.cv}
+              target="_blank"
+              rel="noreferrer"
+              download="CV-Muhammad-Rizky-Gaez.pdf"
+            >
+              <DownloadIcon size={17} /> Download CV
+            </a>
             <a className="btn btn-ghost" href={`mailto:${PROFILE.email}`}>
               Get in touch
             </a>

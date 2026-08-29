@@ -5,6 +5,7 @@ import {
   LinkedInIcon,
   GithubIcon,
   EmailIcon,
+  DownloadIcon,
 } from "./Icons";
 import { PROFILE } from "../helpers/profile";
 import "../styles/Footer.css";
@@ -29,6 +30,16 @@ function Footer() {
           </p>
           <a className="footer-email" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
+          </a>
+
+          <a
+            className="btn btn-ghost footer-cv"
+            href={PROFILE.cv}
+            target="_blank"
+            rel="noreferrer"
+            download="CV-Muhammad-Rizky-Gaez.pdf"
+          >
+            <DownloadIcon size={17} /> Download CV
           </a>
         </div>
 
