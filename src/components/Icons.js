@@ -64,6 +64,12 @@ export const DownloadIcon = (props) => (
   </Svg>
 );
 
+export const ExternalLinkIcon = (props) => (
+  <Svg {...props}>
+    <path d="M14 5h5v5M19 5l-8.5 8.5M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4" />
+  </Svg>
+);
+
 export const SearchIcon = (props) => (
   <Svg {...props}>
     <circle cx="11" cy="11" r="6.5" />

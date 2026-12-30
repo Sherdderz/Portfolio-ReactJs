@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowForwardIcon } from "./Icons";
+import { ArrowForwardIcon, ExternalLinkIcon } from "./Icons";
 import "../styles/ProjectItem.css";
 
 // Inisial dipakai sebagai placeholder saat project belum punya gambar.
@@ -13,24 +13,49 @@ const initialsOf = (name) =>
     .join("");
 
 function ProjectItem({ project }) {
-  const { id, name, image, category, odoo, company, skills = [], summary } = project;
+  const {
+    id,
+    name,
+    image,
+    category,
+    odoo,
+    company,
+    period,
+    liveUrl,
+    skills = [],
+    summary,
+  } = project;
 
   return (
-    <Link className="projectItem card" to={`/projects/${id}`}>
-      <div className="projectItem-media">
+    <article className="projectItem card">
+      <Link
+        className="projectItem-media"
+        to={`/projects/${id}`}
+        aria-label={`View details for ${name}`}
+      >
         {image ? (
-          <div className="bgImage" style={{ backgroundImage: `url(${image})` }} />
+          <img className="bgImage" src={image} alt={name} loading="lazy" />
         ) : (
           <div className="bgPlaceholder" aria-hidden="true">
             <span>{initialsOf(name)}</span>
           </div>
         )}
-        <span className="projectItem-category">{category}</span>
-      </div>
+        <div className="projectItem-badges">
+          <span className="projectItem-category">{category}</span>
+          {liveUrl && <span className="projectItem-live-badge">Live</span>}
+        </div>
+      </Link>
 
       <div className="projectItem-body">
-        <h3>{name}</h3>
-        <span className="projectItem-company">{company}</span>
+        <div className="projectItem-meta">
+          <span className="projectItem-company">{company}</span>
+          {period && <span className="projectItem-period">{period}</span>}
+        </div>
+
+        <h3>
+          <Link to={`/projects/${id}`}>{name}</Link>
+        </h3>
+
         <p>{summary}</p>
 
         <div className="projectItem-tags">
@@ -42,11 +67,23 @@ function ProjectItem({ project }) {
           ))}
         </div>
 
-        <span className="projectItem-cta">
-          View details <ArrowForwardIcon size={16} />
-        </span>
+        <div className="projectItem-actions">
+          <Link className="projectItem-cta" to={`/projects/${id}`}>
+            Details <ArrowForwardIcon size={15} />
+          </Link>
+          {liveUrl && (
+            <a
+              className="projectItem-live"
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live app <ExternalLinkIcon size={14} />
+            </a>
+          )}
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }
 

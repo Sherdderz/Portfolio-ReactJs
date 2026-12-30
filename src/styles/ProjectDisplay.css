@@ -3,20 +3,28 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 22px;
+  min-height: 36px;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text-muted);
-  transition: color 0.25s var(--ease), gap 0.25s var(--ease);
+  transition: color 0.18s var(--ease), gap 0.18s var(--ease);
 }
 
 .back-link:hover {
   color: var(--accent);
-  gap: 10px;
+  gap: 9px;
+}
+
+.project-eyebrows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .project-header h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  margin: 12px 0 14px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin: 14px 0 12px;
 }
 
 .project-summary {
@@ -29,40 +37,53 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .project-image {
   width: 100%;
-  height: clamp(200px, 34vw, 360px);
+  aspect-ratio: 16 / 9;
+  max-height: 440px;
   object-fit: cover;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
-  margin: 32px 0;
+  box-shadow: var(--shadow-sm);
+  margin: 28px 0;
 }
 
-.project-image-placeholder {
-  display: grid;
-  place-items: center;
-  background: var(--accent-grad);
-  position: relative;
-  isolation: isolate;
+.project-banner-fallback {
+  margin: 28px 0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--bg-soft);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.project-image-placeholder::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
-  background-size: 18px 18px;
+.banner-spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.project-image-placeholder span {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.banner-spec span {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.banner-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
 }
 
 .project-layout {
@@ -72,9 +93,16 @@
   align-items: start;
 }
 
-.project-highlights h2 {
-  font-size: 1.3rem;
-  margin-bottom: 18px;
+.project-main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.project-highlights h2,
+.project-gallery h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
 }
 
 .project-highlights ul {
@@ -97,14 +125,38 @@
   margin-top: 3px;
 }
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 .project-meta {
-  padding: 24px;
+  padding: 22px;
   position: sticky;
   top: calc(var(--nav-height) + 20px);
 }
 
 .project-meta h3 {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   margin-bottom: 16px;
 }
 
@@ -116,9 +168,10 @@
 }
 
 .project-meta dt {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
@@ -126,11 +179,30 @@
 .project-meta dd {
   margin: 4px 0 0;
   font-weight: 600;
+  font-size: 0.94rem;
 }
 
-.project-github {
-  width: 100%;
+.project-live-url a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.project-live-url a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-meta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin-top: 22px;
+}
+
+.project-meta-actions .btn {
+  width: 100%;
 }
 
 .project-not-found {
@@ -146,5 +218,11 @@
 
   .project-meta {
     position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -25,8 +25,8 @@ function Footer() {
         <div className="footer-copy">
           <h3>Let us build something reliable.</h3>
           <p>
-            Open to conversations about Odoo implementation, ERP integration, and
-            backend engineering.
+            Open to conversations about Odoo ERP implementation, Flutter &amp; PWA
+            apps, and practical AI &amp; VPS engineering.
           </p>
           <a className="footer-email" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
@@ -36,7 +36,7 @@ function Footer() {
             className="btn btn-ghost footer-cv"
             href={PROFILE.cv}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             download="CV-Muhammad-Rizky-Gaez.pdf"
           >
             <DownloadIcon size={17} /> Download CV
@@ -49,7 +49,7 @@ function Footer() {
               key={social.label}
               href={social.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label={social.label}
               title={social.label}
             >

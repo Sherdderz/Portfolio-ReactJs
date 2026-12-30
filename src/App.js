@@ -12,6 +12,9 @@ function App() {
   return (
     <div className="App">
       <Router>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <ScrollToTop />
         <Navbar />
         <Routes>

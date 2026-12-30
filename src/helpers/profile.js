@@ -8,13 +8,15 @@ export const PROFILE = {
   cv: `${process.env.PUBLIC_URL}/CV-Muhammad-Rizky-Gaez.pdf`,
   instagram: "https://www.instagram.com/rizkygaez/",
   facebook: "https://www.facebook.com/gaezrizky/",
+  // Drop-in hero/portrait image (import from ../assets/ and assign here).
+  heroImage: null,
   objective:
-    "Results-driven Software Developer and Odoo Specialist with a strong foundation in Informatics Engineering. I build full-cycle ERP systems, integrate Odoo with SAP and legacy platforms, and automate the workflows that finance, HR, and warehouse teams run on every day.",
+    "Results-driven Software Developer and Odoo Specialist with a strong foundation in Informatics Engineering. I build full-cycle ERP systems (Odoo 12 - 20), integrate Odoo with SAP and legacy platforms, ship Flutter mobile & Web PWA apps, and run practical local AI and self-hosted VPS tooling.",
 };
 
 export const STATS = [
   { value: "3+", label: "Years building ERP systems" },
-  { value: "5", label: "Odoo versions shipped (12 - 19)" },
+  { value: "6", label: "Odoo versions shipped (12 - 20)" },
   { value: "4", label: "Companies delivered for" },
   { value: "3.56", label: "GPA / 4.00, Informatics Engineering" },
 ];
@@ -38,17 +40,22 @@ export const ODOO_VERSIONS = [
     edition: "Odoo.sh",
     company: "PT. Central Proteina Prima - WMS",
   },
+  {
+    version: "Odoo 20",
+    edition: "HRIS + Flutter Mobile & PWA ESS",
+    company: "Full-Stack ERP Platform",
+  },
 ];
 
 export const SKILL_GROUPS = [
   {
     title: "ERP & Odoo",
     body:
-      "Full-cycle Odoo development across versions 12 through 19, on Community, Enterprise, and Odoo.sh. Custom modules, ORM modelling, workflow automation, access rights, QWeb reporting, and upgrade-aware code.",
-    items: ["Odoo 12 - 19", "Odoo ORM", "XML / QWeb", "Custom Modules", "Odoo.sh"],
+      "Full-cycle Odoo development across versions 12 through 20, on Community, Enterprise, and Odoo.sh. Custom modules, ORM modelling, workflow automation, access rights, QWeb reporting, and upgrade-aware code.",
+    items: ["Odoo 12 - 20", "Odoo ORM", "XML / QWeb", "Custom Modules", "Odoo.sh"],
   },
   {
-    title: "Backend Engineering",
+    title: "Backend & Data",
     body:
       "Python as the daily driver, backed by relational databases. Comfortable writing the data model, the business rules, and the reports that sit on top of them.",
     items: ["Python", "PostgreSQL", "SQL Server", "Golang", "REST API"],
@@ -60,21 +67,28 @@ export const SKILL_GROUPS = [
     items: ["SAP Integration", "Legacy Delphi / SQL Server", "Data Synchronization"],
   },
   {
-    title: "Mobile & Frontend",
+    title: "Mobile, PWA & Web",
     body:
-      "Cross-platform mobile apps in Flutter, including offline-first attendance, plus frontend work in ReactJS and Odoo's own web layer.",
-    items: ["Flutter", "Dart", "ReactJS", "JavaScript", "HTML / CSS"],
+      "Cross-platform Flutter mobile apps, Web PWA Employee Self-Service portals, ReactJS single-page apps, and custom Chrome extensions.",
+    items: ["Flutter", "Dart", "Web PWA", "ReactJS", "Chrome Extensions"],
   },
   {
-    title: "Business Domains",
+    title: "AI, Automation & VPS",
     body:
-      "The processes behind the code: warehouse operations, HR and payroll including PPh 21, receivables, and plant maintenance.",
-    items: ["WMS", "HRIS & Payroll", "PPh 21", "Accounting", "Maintenance"],
+      "Privacy-first local LLM inference using abliterated models on Ollama, Linux VPS deployment and maintenance assisted by Hermes AI, and Reverse Engineering Analysis (REA) for browser automation.",
+    items: [
+      "Ollama",
+      "Abliterated Models",
+      "Hermes AI",
+      "Linux VPS",
+      "Reverse Engineering (REA)",
+      "Browser Automation",
+    ],
   },
   {
-    title: "Ways of Working",
+    title: "Business Domains & Delivery",
     body:
-      "Requirement gathering with users, staging-first deployment, and clear documentation. English used daily for reading specs and international communication.",
-    items: ["Git", "Requirement Analysis", "Documentation", "English"],
+      "The processes and discipline behind the code: warehouse operations, HR and payroll including PPh 21, receivables, plant maintenance, staging-first delivery, and daily English.",
+    items: ["WMS", "HRIS & Payroll", "PPh 21", "Accounting", "Git", "English"],
   },
 ];

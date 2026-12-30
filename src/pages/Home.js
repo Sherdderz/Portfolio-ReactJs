@@ -13,11 +13,11 @@ import { ProjectList } from "../helpers/ProjectList";
 import ProjectItem from "../components/ProjectItem";
 import "../styles/Home.css";
 
-const featured = ProjectList.filter((project) => project.featured).slice(0, 3);
+const featured = ProjectList.filter((project) => project.featured).slice(0, 6);
 
 function Home() {
   return (
-    <main className="page home">
+    <main id="main-content" className="page home">
       {/* Hero ------------------------------------------------------------ */}
       <section className="hero rise">
         <div className="hero-copy">
@@ -25,29 +25,32 @@ function Home() {
             <span className="status-dot" /> Open to opportunities
           </span>
           <h1>
-            Hi, I am <span className="gradient-text">{PROFILE.name}</span>
+            {PROFILE.name}
+            <span className="hero-dot" aria-hidden="true">
+              .
+            </span>
           </h1>
           <h2 className="hero-role">{PROFILE.role}</h2>
           <p className="hero-objective">{PROFILE.objective}</p>
 
           <div className="hero-meta">
             <span className="tag">
-              <PlaceIcon size={15} style={{ marginRight: 6 }} />
+              <PlaceIcon size={14} style={{ marginRight: 6 }} />
               {PROFILE.location}
             </span>
-            <span className="tag tag-accent">Odoo 12 - 19</span>
-            <span className="tag">Python - PostgreSQL - Flutter</span>
+            <span className="tag tag-accent">Odoo 12 - 20</span>
+            <span className="tag">Python · Flutter · Local AI</span>
           </div>
 
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/projects">
-              View my work <ArrowForwardIcon size={18} />
+              View projects <ArrowForwardIcon size={17} />
             </Link>
             <a
               className="btn btn-ghost"
               href={PROFILE.cv}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               download="CV-Muhammad-Rizky-Gaez.pdf"
             >
               <DownloadIcon size={17} /> Download CV
@@ -58,10 +61,20 @@ function Home() {
           </div>
 
           <div className="hero-social">
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
               <LinkedInIcon />
             </a>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
               <GithubIcon />
             </a>
             <a href={`mailto:${PROFILE.email}`} aria-label="Email">
@@ -70,38 +83,50 @@ function Home() {
           </div>
         </div>
 
-        <aside className="hero-card card">
-          <div className="hero-card-header">
-            <span className="dots">
-              <i /> <i /> <i />
-            </span>
-            <span>currently.py</span>
-          </div>
-          <div className="hero-card-body">
-            <p className="mono">
-              <span className="k">role</span> = <span className="s">"Odoo Developer"</span>
-              <br />
-              <span className="k">company</span> ={" "}
-              <span className="s">"PT. Central Proteina Prima Tbk"</span>
-              <br />
-              <span className="k">since</span> = <span className="s">"October 2025"</span>
-              <br />
-              <span className="k">focus</span> = [
-              <br />
-              &nbsp;&nbsp;<span className="s">"WMS + SAP Integration"</span>,
-              <br />
-              &nbsp;&nbsp;<span className="s">"Outsourcing &amp; Payroll ERP"</span>,
-              <br />
-              &nbsp;&nbsp;<span className="s">"Tagging &amp; Plan Maintenance"</span>,
-              <br />
-              ]
-            </p>
-          </div>
+        <aside className="hero-aside">
+          {PROFILE.heroImage ? (
+            <figure className="hero-media card">
+              <img src={PROFILE.heroImage} alt={PROFILE.name} />
+            </figure>
+          ) : (
+            <div className="hero-card card">
+              <div className="hero-card-header">
+                <span className="dots" aria-hidden="true">
+                  <i /> <i /> <i />
+                </span>
+                <span>currently.py</span>
+              </div>
+              <div className="hero-card-body">
+                <p className="mono">
+                  <span className="k">role</span> ={" "}
+                  <span className="s">"Odoo Developer"</span>
+                  <br />
+                  <span className="k">company</span> ={" "}
+                  <span className="s">"PT. Central Proteina Prima Tbk"</span>
+                  <br />
+                  <span className="k">odoo_range</span> ={" "}
+                  <span className="s">"12 - 20"</span>
+                  <br />
+                  <span className="k">focus</span> = [
+                  <br />
+                  &nbsp;&nbsp;<span className="s">"WMS + SAP Integration"</span>,
+                  <br />
+                  &nbsp;&nbsp;<span className="s">"HRIS Flutter Mobile + PWA"</span>,
+                  <br />
+                  &nbsp;&nbsp;<span className="s">"PDFReeditor &amp; Debt Book"</span>,
+                  <br />
+                  &nbsp;&nbsp;<span className="s">"Local AI (Ollama) &amp; VPS (Hermes AI)"</span>,
+                  <br />
+                  ]
+                </p>
+              </div>
+            </div>
+          )}
         </aside>
       </section>
 
       {/* Stats ------------------------------------------------------------ */}
-      <section className="stats">
+      <section className="stats" aria-label="Key metrics">
         {STATS.map((stat) => (
           <div className="stat card" key={stat.label}>
             <strong>{stat.value}</strong>
@@ -110,20 +135,42 @@ function Home() {
         ))}
       </section>
 
+      {/* Featured projects ------------------------------------------------ */}
+      <section className="featured-section">
+        <div className="section-heading">
+          <span className="eyebrow">Selected work</span>
+          <h2>Featured projects</h2>
+          <p>
+            ERP platforms, live self-hosted web tools, and local AI &amp;
+            infrastructure work.
+          </p>
+        </div>
+
+        <div className="featured-grid">
+          {featured.map((project) => (
+            <ProjectItem key={project.id} project={project} />
+          ))}
+        </div>
+
+        <Link className="btn btn-ghost featured-cta" to="/projects">
+          See all {ProjectList.length} projects <ArrowForwardIcon size={17} />
+        </Link>
+      </section>
+
       {/* Odoo versions ---------------------------------------------------- */}
       <section className="odoo-section">
         <div className="section-heading">
           <span className="eyebrow">Odoo track record</span>
-          <h1>Versions I have shipped on</h1>
+          <h2>Versions I have shipped on</h2>
           <p>
-            From Odoo 12 Community during my internship to Odoo 19 on Odoo.sh in
-            production today, across Community, Enterprise, and hosted deployments.
+            From Odoo 12 Community during my internship to Odoo 19 on Odoo.sh and
+            Odoo 20 HRIS with Flutter mobile &amp; Web PWA.
           </p>
         </div>
 
-        <div className="odoo-grid">
+        <div className="odoo-ledger card">
           {ODOO_VERSIONS.map((item) => (
-            <div className="odoo-card card" key={`${item.version}-${item.company}`}>
+            <div className="odoo-row" key={`${item.version}-${item.company}`}>
               <strong>{item.version}</strong>
               <span className="odoo-edition">{item.edition}</span>
               <span className="odoo-company">{item.company}</span>
@@ -135,10 +182,11 @@ function Home() {
       {/* Skills ----------------------------------------------------------- */}
       <section className="skills-section">
         <div className="section-heading">
-          <span className="eyebrow">What I do</span>
-          <h1>Skills &amp; expertise</h1>
+          <span className="eyebrow">Capabilities</span>
+          <h2>Skills &amp; stack</h2>
           <p>
-            The stack behind the ERP systems, integrations, and mobile apps I deliver.
+            The tools behind the ERP systems, integrations, mobile/PWA apps, and
+            self-hosted AI workflows I build.
           </p>
         </div>
 
@@ -157,25 +205,6 @@ function Home() {
             </article>
           ))}
         </div>
-      </section>
-
-      {/* Featured projects ------------------------------------------------ */}
-      <section className="featured-section">
-        <div className="section-heading">
-          <span className="eyebrow">Selected work</span>
-          <h1>Featured projects</h1>
-          <p>A few systems that are running in production right now.</p>
-        </div>
-
-        <div className="featured-grid">
-          {featured.map((project) => (
-            <ProjectItem key={project.id} project={project} />
-          ))}
-        </div>
-
-        <Link className="btn btn-ghost featured-cta" to="/projects">
-          See all projects <ArrowForwardIcon size={18} />
-        </Link>
       </section>
     </main>
   );

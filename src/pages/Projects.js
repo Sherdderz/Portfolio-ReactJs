@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useDeferredValue, useMemo, useState } from "react";
 import { SearchIcon } from "../components/Icons";
 import ProjectItem from "../components/ProjectItem";
 import { ProjectList, CATEGORIES } from "../helpers/ProjectList";
@@ -7,9 +7,18 @@ import "../styles/Projects.css";
 function Projects() {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
+
+  const categoryCounts = useMemo(() => {
+    const counts = { All: ProjectList.length };
+    ProjectList.forEach((project) => {
+      counts[project.category] = (counts[project.category] || 0) + 1;
+    });
+    return counts;
+  }, []);
 
   const visibleProjects = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
+    const keyword = deferredQuery.trim().toLowerCase();
 
     return ProjectList.filter((project) => {
       const matchesCategory = category === "All" || project.category === category;
@@ -21,6 +30,7 @@ function Projects() {
         project.company,
         project.summary,
         project.odoo,
+        project.category,
         ...(project.skills || []),
       ]
         .join(" ")
@@ -28,38 +38,42 @@ function Projects() {
 
       return haystack.includes(keyword);
     });
-  }, [category, query]);
+  }, [category, deferredQuery]);
 
   return (
-    <main className="page projects">
+    <main id="main-content" className="page projects">
       <div className="section-heading rise">
-        <span className="eyebrow">Portfolio</span>
+        <span className="eyebrow">Catalogue</span>
         <h1>Projects</h1>
         <p>
-          ERP modules, integrations, and apps I have built - from production Odoo
-          systems to earlier college and personal work. Filter by category or search
-          by technology.
+          ERP platforms, live self-hosted web apps, local AI workflows, reverse
+          engineering tools, and earlier coursework. Filter by category or search
+          by stack.
         </p>
       </div>
 
       <div className="projects-toolbar">
-        <div className="filter-chips" role="tablist" aria-label="Filter projects by category">
+        <div
+          className="filter-chips"
+          role="group"
+          aria-label="Filter projects by category"
+        >
           {CATEGORIES.map((item) => (
             <button
               key={item}
               type="button"
-              role="tab"
-              aria-selected={category === item}
+              aria-pressed={category === item}
               className={`chip ${category === item ? "active" : ""}`}
               onClick={() => setCategory(item)}
             >
-              {item}
+              <span>{item}</span>
+              <span className="chip-count">{categoryCounts[item] || 0}</span>
             </button>
           ))}
         </div>
 
         <label className="search-box">
-          <SearchIcon size={19} />
+          <SearchIcon size={18} />
           <input
             type="search"
             value={query}
@@ -70,8 +84,9 @@ function Projects() {
         </label>
       </div>
 
-      <p className="results-count">
-        {visibleProjects.length} project{visibleProjects.length === 1 ? "" : "s"} found
+      <p className="results-count" aria-live="polite">
+        {visibleProjects.length} project{visibleProjects.length === 1 ? "" : "s"}{" "}
+        shown
       </p>
 
       {visibleProjects.length > 0 ? (

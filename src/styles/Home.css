@@ -1,39 +1,45 @@
 .home section + section {
-  margin-top: 72px;
+  margin-top: 64px;
 }
 
 /* Hero -------------------------------------------------------------------- */
 
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 36px;
   align-items: center;
+  padding: 12px 0 8px;
 }
 
 .status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  background: var(--accent);
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.1rem, 5vw, 3.2rem);
-  margin: 14px 0 6px;
+  font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+  margin: 16px 0 6px;
+  letter-spacing: -0.03em;
+}
+
+.hero-dot {
+  color: var(--accent);
 }
 
 .hero-role {
-  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-  font-weight: 600;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 500;
   color: var(--text-muted);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .hero-objective {
   color: var(--text-muted);
-  max-width: 60ch;
+  max-width: 58ch;
+  font-size: 1rem;
 }
 
 .hero-meta {
@@ -43,58 +49,68 @@
   margin: 22px 0;
 }
 
-.hero-meta .tag {
-  display: inline-flex;
-  align-items: center;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .hero-social {
   display: flex;
-  gap: 10px;
-  margin-top: 24px;
+  gap: 8px;
+  margin-top: 22px;
 }
 
 .hero-social a {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text-muted);
-  transition: transform 0.25s var(--ease), color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 
 .hero-social a:hover {
-  transform: translateY(-3px);
   color: var(--accent);
   border-color: var(--accent);
 }
 
-/* Code card --------------------------------------------------------------- */
+/* Hero media / terminal card ---------------------------------------------- */
+
+.hero-aside {
+  width: 100%;
+}
+
+.hero-media {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .hero-card {
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -104,8 +120,8 @@
 }
 
 .dots i {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--border-strong);
 }
@@ -115,89 +131,95 @@
 }
 
 .mono {
-  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   line-height: 1.9;
   color: var(--text-muted);
   word-break: break-word;
 }
 
 .mono .k {
-  color: var(--accent);
+  color: var(--text);
   font-weight: 600;
 }
 
 .mono .s {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 /* Stats ------------------------------------------------------------------- */
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .stat {
-  padding: 22px 20px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.stat:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
 .stat strong {
-  font-size: 1.9rem;
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
   line-height: 1;
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat span {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
-/* Odoo versions ----------------------------------------------------------- */
+/* Featured ---------------------------------------------------------------- */
 
-.odoo-grid {
+.featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.odoo-card {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border-left: 3px solid var(--accent);
+.featured-cta {
+  margin-top: 24px;
 }
 
-.odoo-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+/* Odoo ledger ------------------------------------------------------------- */
+
+.odoo-ledger {
+  overflow: hidden;
 }
 
-.odoo-card strong {
-  font-size: 1.15rem;
+.odoo-row {
+  display: grid;
+  grid-template-columns: 110px minmax(200px, 1fr) 1.2fr;
+  gap: 12px 20px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.odoo-row:last-child {
+  border-bottom: none;
+}
+
+.odoo-row strong {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text);
 }
 
 .odoo-edition {
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--accent);
 }
 
 .odoo-company {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -205,49 +227,44 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .skill-card {
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .skill-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .skill-card p {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin-top: auto;
+  padding-top: 6px;
 }
 
-/* Featured ---------------------------------------------------------------- */
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
-.featured-cta {
-  margin-top: 26px;
+@media (max-width: 1024px) {
+  .featured-grid,
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -255,10 +272,28 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .odoo-row {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .odoo-company {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 600px) {
   .home section + section {
-    margin-top: 56px;
+    margin-top: 48px;
+  }
+
+  .featured-grid,
+  .skills-grid,
+  .stats {
+    grid-template-columns: 1fr;
   }
 }

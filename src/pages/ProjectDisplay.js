@@ -1,6 +1,11 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowBackIcon, CheckCircleIcon, GithubIcon } from "../components/Icons";
+import {
+  ArrowBackIcon,
+  CheckCircleIcon,
+  ExternalLinkIcon,
+  GithubIcon,
+} from "../components/Icons";
 import { getProjectById } from "../helpers/ProjectList";
 import { PROFILE } from "../helpers/profile";
 import "../styles/ProjectDisplay.css";
@@ -11,7 +16,7 @@ function ProjectDisplay() {
 
   if (!project) {
     return (
-      <main className="page project-not-found">
+      <main id="main-content" className="page project-not-found">
         <div className="section-heading">
           <span className="eyebrow">404</span>
           <h1>Project not found</h1>
@@ -24,17 +29,31 @@ function ProjectDisplay() {
     );
   }
 
-  const { name, image, category, company, period, odoo, skills = [], summary, highlights = [] } =
-    project;
+  const {
+    name,
+    image,
+    gallery = [],
+    category,
+    company,
+    period,
+    odoo,
+    liveUrl,
+    skills = [],
+    summary,
+    highlights = [],
+  } = project;
 
   return (
-    <main className="page project rise">
+    <main id="main-content" className="page project rise">
       <Link className="back-link" to="/projects">
         <ArrowBackIcon size={17} /> All projects
       </Link>
 
       <header className="project-header">
-        <span className="eyebrow">{category}</span>
+        <div className="project-eyebrows">
+          <span className="eyebrow">{category}</span>
+          {liveUrl && <span className="tag-live">Live app</span>}
+        </div>
         <h1>{name}</h1>
         <p className="project-summary">{summary}</p>
 
@@ -49,25 +68,55 @@ function ProjectDisplay() {
       </header>
 
       {image ? (
-        <img className="project-image" src={image} alt={name} />
+        <img
+          className="project-image"
+          src={image}
+          alt={name}
+          loading="lazy"
+        />
       ) : (
-        <div className="project-image project-image-placeholder">
-          <span>Screenshot coming soon</span>
+        <div className="project-banner-fallback card">
+          <div className="banner-spec">
+            <span>{category}</span>
+            <span>{period}</span>
+            <span>{odoo || skills.slice(0, 2).join(" / ")}</span>
+          </div>
+          <p className="banner-note">Visual preview coming soon</p>
         </div>
       )}
 
       <div className="project-layout">
-        <section className="project-highlights">
-          <h2>What I built</h2>
-          <ul>
-            {highlights.map((item) => (
-              <li key={item}>
-                <CheckCircleIcon size={18} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="project-main">
+          <section className="project-highlights">
+            <h2>What I built</h2>
+            <ul>
+              {highlights.map((item) => (
+                <li key={item}>
+                  <CheckCircleIcon size={18} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {Array.isArray(gallery) && gallery.length > 0 && (
+            <section className="project-gallery">
+              <h2>Screenshots</h2>
+              <div className="gallery-grid">
+                {gallery.map((item) => (
+                  <figure className="gallery-item card" key={item.src}>
+                    <img
+                      src={item.src}
+                      alt={item.alt || name}
+                      loading="lazy"
+                    />
+                    {item.caption && <figcaption>{item.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
 
         <aside className="project-meta card">
           <h3>Project info</h3>
@@ -82,7 +131,7 @@ function ProjectDisplay() {
             </div>
             {odoo && (
               <div>
-                <dt>Odoo version</dt>
+                <dt>Platform / Version</dt>
                 <dd>{odoo}</dd>
               </div>
             )}
@@ -90,16 +139,38 @@ function ProjectDisplay() {
               <dt>Category</dt>
               <dd>{category}</dd>
             </div>
+            {liveUrl && (
+              <div>
+                <dt>Live URL</dt>
+                <dd className="project-live-url">
+                  <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                    {liveUrl}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
 
-          <a
-            className="btn btn-ghost project-github"
-            href={`${PROFILE.github}?tab=repositories`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <GithubIcon size={18} /> GitHub
-          </a>
+          <div className="project-meta-actions">
+            {liveUrl && (
+              <a
+                className="btn btn-primary"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open live app <ExternalLinkIcon size={16} />
+              </a>
+            )}
+            <a
+              className="btn btn-ghost"
+              href={`${PROFILE.github}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GithubIcon size={18} /> GitHub
+            </a>
+          </div>
         </aside>
       </div>
     </main>

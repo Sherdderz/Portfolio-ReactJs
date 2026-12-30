@@ -8,21 +8,21 @@ import { SchoolIcon, WorkIcon, CodeIcon } from "../components/Icons";
 import "../styles/Experience.css";
 
 const workIcon = {
-  background: "linear-gradient(135deg, #4f46e5, #0ea5e9)",
-  color: "#fff",
-  boxShadow: "0 0 0 4px var(--bg), 0 8px 24px rgba(16, 24, 40, 0.18)",
+  background: "var(--accent)",
+  color: "var(--on-accent)",
+  boxShadow: "0 0 0 4px var(--bg)",
 };
 
 const schoolIcon = {
-  background: "linear-gradient(135deg, #0ea5e9, #22d3ee)",
-  color: "#fff",
-  boxShadow: "0 0 0 4px var(--bg), 0 8px 24px rgba(16, 24, 40, 0.18)",
+  background: "var(--accent-2)",
+  color: "#ffffff",
+  boxShadow: "0 0 0 4px var(--bg)",
 };
 
 const sideIcon = {
-  background: "var(--bg-elevated)",
-  color: "var(--accent)",
-  boxShadow: "0 0 0 4px var(--bg), 0 8px 24px rgba(16, 24, 40, 0.12)",
+  background: "var(--bg-soft)",
+  color: "var(--text)",
+  boxShadow: "0 0 0 4px var(--bg)",
 };
 
 const TIMELINE = [
@@ -116,13 +116,13 @@ const SIDE_ROLES = [
 
 function Experience() {
   return (
-    <main className="page experience">
+    <main id="main-content" className="page experience">
       <div className="section-heading rise">
         <span className="eyebrow">Career</span>
         <h1>Experience &amp; education</h1>
         <p>
           Three years of Odoo development across four companies, from an internship on
-          Odoo 12 to production systems on Odoo 19.
+          Odoo 12 to production systems on Odoo 19 and Odoo 20.
         </p>
       </div>
 
