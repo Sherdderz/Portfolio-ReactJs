@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowForwardIcon, ExternalLinkIcon } from "./Icons";
 import "../styles/ProjectItem.css";
 
-// Inisial dipakai sebagai placeholder saat project belum punya gambar.
+// Inisial dipakai sebagai badge saat project belum punya screenshot.
 const initialsOf = (name) =>
   name
     .split(" ")
@@ -11,6 +11,21 @@ const initialsOf = (name) =>
     .slice(0, 2)
     .map((word) => word[0].toUpperCase())
     .join("");
+
+const categoryKey = (category) => {
+  switch (category) {
+    case "Odoo / ERP":
+      return "erp";
+    case "AI & Automation":
+      return "ai";
+    case "Web":
+      return "web";
+    case "Mobile":
+      return "mobile";
+    default:
+      return "other";
+  }
+};
 
 function ProjectItem({ project }) {
   const {
@@ -26,6 +41,8 @@ function ProjectItem({ project }) {
     summary,
   } = project;
 
+  const catKey = categoryKey(category);
+
   return (
     <article className="projectItem card">
       <Link
@@ -36,8 +53,27 @@ function ProjectItem({ project }) {
         {image ? (
           <img className="bgImage" src={image} alt={name} loading="lazy" />
         ) : (
-          <div className="bgPlaceholder" aria-hidden="true">
-            <span>{initialsOf(name)}</span>
+          <div
+            className="scene-3d"
+            data-cat={catKey}
+            aria-hidden="true"
+          >
+            <div className="iso-stack">
+              <div className="iso-layer iso-back" />
+              <div className="iso-layer iso-mid">
+                <div className="iso-dots">
+                  <i /> <i /> <i />
+                </div>
+                <div className="iso-bars">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+              <div className="iso-layer iso-front">
+                <span className="iso-badge">{initialsOf(name)}</span>
+              </div>
+            </div>
           </div>
         )}
         <div className="projectItem-badges">
@@ -69,7 +105,7 @@ function ProjectItem({ project }) {
 
         <div className="projectItem-actions">
           <Link className="projectItem-cta" to={`/projects/${id}`}>
-            Details <ArrowForwardIcon size={15} />
+            View Details <ArrowForwardIcon size={15} />
           </Link>
           {liveUrl && (
             <a
@@ -78,7 +114,7 @@ function ProjectItem({ project }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Live app <ExternalLinkIcon size={14} />
+              Open Live <ExternalLinkIcon size={14} />
             </a>
           )}
         </div>

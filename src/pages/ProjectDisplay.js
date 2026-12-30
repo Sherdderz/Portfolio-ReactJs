@@ -10,6 +10,29 @@ import { getProjectById } from "../helpers/ProjectList";
 import { PROFILE } from "../helpers/profile";
 import "../styles/ProjectDisplay.css";
 
+const initialsOf = (name) =>
+  name
+    .split(" ")
+    .filter((word) => /[a-zA-Z0-9]/.test(word[0] || ""))
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+
+const categoryKey = (category) => {
+  switch (category) {
+    case "Odoo / ERP":
+      return "erp";
+    case "AI & Automation":
+      return "ai";
+    case "Web":
+      return "web";
+    case "Mobile":
+      return "mobile";
+    default:
+      return "other";
+  }
+};
+
 function ProjectDisplay() {
   const { id } = useParams();
   const project = getProjectById(id);
@@ -43,6 +66,8 @@ function ProjectDisplay() {
     highlights = [],
   } = project;
 
+  const catKey = categoryKey(category);
+
   return (
     <main id="main-content" className="page project rise">
       <Link className="back-link" to="/projects">
@@ -75,24 +100,45 @@ function ProjectDisplay() {
           loading="lazy"
         />
       ) : (
-        <div className="project-banner-fallback card">
-          <div className="banner-spec">
-            <span>{category}</span>
-            <span>{period}</span>
-            <span>{odoo || skills.slice(0, 2).join(" / ")}</span>
+        <div className="project-banner-3d card" data-cat={catKey}>
+          <div className="banner-3d-copy">
+            <div className="banner-spec">
+              <span>{category}</span>
+              <span>{period}</span>
+              <span>{odoo || skills.slice(0, 2).join(" · ")}</span>
+            </div>
+            <p className="banner-note">
+              Visual preview coming soon — drop in a screenshot anytime.
+            </p>
           </div>
-          <p className="banner-note">Visual preview coming soon</p>
+
+          <div className="banner-3d-stage" aria-hidden="true">
+            <div className="banner-iso-stack">
+              <div className="banner-iso-back" />
+              <div className="banner-iso-mid">
+                <div className="banner-iso-dots">
+                  <i /> <i /> <i />
+                </div>
+                <div className="banner-iso-bars">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+              <div className="banner-iso-front">{initialsOf(name)}</div>
+            </div>
+          </div>
         </div>
       )}
 
       <div className="project-layout">
         <div className="project-main">
-          <section className="project-highlights">
-            <h2>What I built</h2>
+          <section className="project-highlights card">
+            <h2>Key Highlights &amp; Impact</h2>
             <ul>
               {highlights.map((item) => (
                 <li key={item}>
-                  <CheckCircleIcon size={18} />
+                  <CheckCircleIcon size={19} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -119,7 +165,7 @@ function ProjectDisplay() {
         </div>
 
         <aside className="project-meta card">
-          <h3>Project info</h3>
+          <h3>Project Overview</h3>
           <dl>
             <div>
               <dt>Organization</dt>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LinkedInIcon,
@@ -7,6 +7,7 @@ import {
   ArrowForwardIcon,
   PlaceIcon,
   DownloadIcon,
+  CheckCircleIcon,
 } from "../components/Icons";
 import { PROFILE, STATS, SKILL_GROUPS, ODOO_VERSIONS } from "../helpers/profile";
 import { ProjectList } from "../helpers/ProjectList";
@@ -15,20 +16,45 @@ import "../styles/Home.css";
 
 const featured = ProjectList.filter((project) => project.featured).slice(0, 6);
 
+const HERO_HIGHLIGHTS = [
+  {
+    title: "Enterprise ERP",
+    detail: "Odoo 12–20, WMS & SAP Integration",
+  },
+  {
+    title: "Mobile & Web Apps",
+    detail: "Flutter Mobile, Web PWA & Live Tools",
+  },
+  {
+    title: "AI & Infrastructure",
+    detail: "Local AI (Ollama) & VPS Operations",
+  },
+];
+
 function Home() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleStageMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -(py * 12), y: px * 14 });
+  };
+
+  const handleStageLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
     <main id="main-content" className="page home">
       {/* Hero ------------------------------------------------------------ */}
       <section className="hero rise">
         <div className="hero-copy">
           <span className="eyebrow">
-            <span className="status-dot" /> Open to opportunities
+            <span className="status-dot" /> Open to new opportunities
           </span>
           <h1>
-            {PROFILE.name}
-            <span className="hero-dot" aria-hidden="true">
-              .
-            </span>
+            Hi, I&apos;m <span className="hero-name">{PROFILE.name}</span>
           </h1>
           <h2 className="hero-role">{PROFILE.role}</h2>
           <p className="hero-objective">{PROFILE.objective}</p>
@@ -38,13 +64,13 @@ function Home() {
               <PlaceIcon size={14} style={{ marginRight: 6 }} />
               {PROFILE.location}
             </span>
-            <span className="tag tag-accent">Odoo 12 - 20</span>
-            <span className="tag">Python · Flutter · Local AI</span>
+            <span className="tag tag-accent">Odoo 12 – 20 Specialist</span>
+            <span className="tag">ERP · Mobile · AI Tools</span>
           </div>
 
           <div className="hero-actions">
             <Link className="btn btn-primary" to="/projects">
-              View projects <ArrowForwardIcon size={17} />
+              View My Work <ArrowForwardIcon size={17} />
             </Link>
             <a
               className="btn btn-ghost"
@@ -56,7 +82,7 @@ function Home() {
               <DownloadIcon size={17} /> Download CV
             </a>
             <a className="btn btn-ghost" href={`mailto:${PROFILE.email}`}>
-              Get in touch
+              Contact Me
             </a>
           </div>
 
@@ -83,45 +109,63 @@ function Home() {
           </div>
         </div>
 
-        <aside className="hero-aside">
-          {PROFILE.heroImage ? (
-            <figure className="hero-media card">
-              <img src={PROFILE.heroImage} alt={PROFILE.name} />
-            </figure>
-          ) : (
-            <div className="hero-card card">
-              <div className="hero-card-header">
-                <span className="dots" aria-hidden="true">
-                  <i /> <i /> <i />
-                </span>
-                <span>currently.py</span>
-              </div>
-              <div className="hero-card-body">
-                <p className="mono">
-                  <span className="k">role</span> ={" "}
-                  <span className="s">"Odoo Developer"</span>
-                  <br />
-                  <span className="k">company</span> ={" "}
-                  <span className="s">"PT. Central Proteina Prima Tbk"</span>
-                  <br />
-                  <span className="k">odoo_range</span> ={" "}
-                  <span className="s">"12 - 20"</span>
-                  <br />
-                  <span className="k">focus</span> = [
-                  <br />
-                  &nbsp;&nbsp;<span className="s">"WMS + SAP Integration"</span>,
-                  <br />
-                  &nbsp;&nbsp;<span className="s">"HRIS Flutter Mobile + PWA"</span>,
-                  <br />
-                  &nbsp;&nbsp;<span className="s">"PDFReeditor &amp; Debt Book"</span>,
-                  <br />
-                  &nbsp;&nbsp;<span className="s">"Local AI (Ollama) &amp; VPS (Hermes AI)"</span>,
-                  <br />
-                  ]
-                </p>
-              </div>
+        <aside
+          className="hero-3d-stage"
+          onMouseMove={handleStageMove}
+          onMouseLeave={handleStageLeave}
+          aria-label="Executive profile highlights"
+        >
+          <div
+            className="hero-3d-scene"
+            style={{
+              transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            }}
+          >
+            <div className="hero-3d-backplate" aria-hidden="true" />
+
+            <div className="hero-3d-card card">
+              {PROFILE.heroImage ? (
+                <figure className="hero-photo">
+                  <img src={PROFILE.heroImage} alt={PROFILE.name} />
+                </figure>
+              ) : (
+                <div className="hero-snapshot-head">
+                  <div className="hero-avatar" aria-hidden="true">
+                    MRG
+                  </div>
+                  <div className="hero-snapshot-info">
+                    <strong>{PROFILE.name}</strong>
+                    <span>Odoo Developer · PT. Central Proteina Prima Tbk</span>
+                  </div>
+                  <span className="hero-available">Available</span>
+                </div>
+              )}
+
+              <ul className="hero-highlights">
+                {HERO_HIGHLIGHTS.map((item) => (
+                  <li key={item.title}>
+                    <span className="highlight-icon" aria-hidden="true">
+                      <CheckCircleIcon size={17} />
+                    </span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
+
+            <div className="hero-float-badge hero-float-top" aria-hidden="true">
+              <strong>3+ Years</strong>
+              <span>ERP Delivery</span>
+            </div>
+
+            <div className="hero-float-badge hero-float-bottom" aria-hidden="true">
+              <strong>Odoo 12 – 20</strong>
+              <span>6 Versions</span>
+            </div>
+          </div>
         </aside>
       </section>
 
@@ -141,8 +185,8 @@ function Home() {
           <span className="eyebrow">Selected work</span>
           <h2>Featured projects</h2>
           <p>
-            ERP platforms, live self-hosted web tools, and local AI &amp;
-            infrastructure work.
+            Business ERP platforms, live self-hosted web apps, and practical AI
+            &amp; infrastructure solutions.
           </p>
         </div>
 
@@ -157,24 +201,27 @@ function Home() {
         </Link>
       </section>
 
-      {/* Odoo versions ---------------------------------------------------- */}
+      {/* Odoo track record ------------------------------------------------ */}
       <section className="odoo-section">
         <div className="section-heading">
           <span className="eyebrow">Odoo track record</span>
-          <h2>Versions I have shipped on</h2>
+          <h2>Versions delivered across companies</h2>
           <p>
-            From Odoo 12 Community during my internship to Odoo 19 on Odoo.sh and
+            Consistent delivery from Odoo 12 Community to Odoo 19 on Odoo.sh and
             Odoo 20 HRIS with Flutter mobile &amp; Web PWA.
           </p>
         </div>
 
-        <div className="odoo-ledger card">
+        <div className="odoo-grid">
           {ODOO_VERSIONS.map((item) => (
-            <div className="odoo-row" key={`${item.version}-${item.company}`}>
-              <strong>{item.version}</strong>
-              <span className="odoo-edition">{item.edition}</span>
-              <span className="odoo-company">{item.company}</span>
-            </div>
+            <article
+              className="odoo-card card"
+              key={`${item.version}-${item.company}`}
+            >
+              <span className="tag tag-accent odoo-pill">{item.version}</span>
+              <h3>{item.edition}</h3>
+              <p>{item.company}</p>
+            </article>
           ))}
         </div>
       </section>
@@ -182,11 +229,11 @@ function Home() {
       {/* Skills ----------------------------------------------------------- */}
       <section className="skills-section">
         <div className="section-heading">
-          <span className="eyebrow">Capabilities</span>
-          <h2>Skills &amp; stack</h2>
+          <span className="eyebrow">What I bring</span>
+          <h2>Capabilities &amp; expertise</h2>
           <p>
-            The tools behind the ERP systems, integrations, mobile/PWA apps, and
-            self-hosted AI workflows I build.
+            The business processes, platforms, and technologies behind the
+            systems I deliver for teams.
           </p>
         </div>
 

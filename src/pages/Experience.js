@@ -8,21 +8,21 @@ import { SchoolIcon, WorkIcon, CodeIcon } from "../components/Icons";
 import "../styles/Experience.css";
 
 const workIcon = {
-  background: "var(--accent)",
+  background: "var(--btn-primary-bg)",
   color: "var(--on-accent)",
-  boxShadow: "0 0 0 4px var(--bg)",
+  boxShadow: "0 0 0 4px var(--bg), 0 8px 20px rgba(37, 99, 235, 0.3)",
 };
 
 const schoolIcon = {
   background: "var(--accent-2)",
   color: "#ffffff",
-  boxShadow: "0 0 0 4px var(--bg)",
+  boxShadow: "0 0 0 4px var(--bg), 0 8px 20px rgba(15, 118, 110, 0.28)",
 };
 
 const sideIcon = {
-  background: "var(--bg-soft)",
-  color: "var(--text)",
-  boxShadow: "0 0 0 4px var(--bg)",
+  background: "var(--bg-elevated)",
+  color: "var(--accent)",
+  boxShadow: "0 0 0 4px var(--bg), var(--shadow-md)",
 };
 
 const TIMELINE = [

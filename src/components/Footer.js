@@ -23,10 +23,10 @@ function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-copy">
-          <h3>Let us build something reliable.</h3>
+          <h3>Looking for an Odoo Specialist or Full-Stack Developer? Let&apos;s connect.</h3>
           <p>
-            Open to conversations about Odoo ERP implementation, Flutter &amp; PWA
-            apps, and practical AI &amp; VPS engineering.
+            Available to discuss ERP implementation, Flutter &amp; PWA apps, or
+            practical AI &amp; VPS solutions for your team.
           </p>
           <a className="footer-email" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
