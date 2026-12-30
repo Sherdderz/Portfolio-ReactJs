@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Portfolio-ReactJs/static/css/main.e2d9adf2.css",
-    "main.js": "/Portfolio-ReactJs/static/js/main.c055e96d.js",
+    "main.css": "/Portfolio-ReactJs/static/css/main.3aed9aa0.css",
+    "main.js": "/Portfolio-ReactJs/static/js/main.8178261e.js",
     "static/js/453.33e67a2a.chunk.js": "/Portfolio-ReactJs/static/js/453.33e67a2a.chunk.js",
     "static/media/yarts1.png": "/Portfolio-ReactJs/static/media/yarts1.307af9d3d107990f842e.png",
     "static/media/helmify3.png": "/Portfolio-ReactJs/static/media/helmify3.c1f55df2749d0246c063.png",
@@ -10,12 +10,12 @@
     "static/media/game.png": "/Portfolio-ReactJs/static/media/game.5ce5dcadb5490afe46f4.png",
     "static/media/credit.png": "/Portfolio-ReactJs/static/media/credit.11225aa3deb6cc0a1adc.png",
     "index.html": "/Portfolio-ReactJs/index.html",
-    "main.e2d9adf2.css.map": "/Portfolio-ReactJs/static/css/main.e2d9adf2.css.map",
-    "main.c055e96d.js.map": "/Portfolio-ReactJs/static/js/main.c055e96d.js.map",
+    "main.3aed9aa0.css.map": "/Portfolio-ReactJs/static/css/main.3aed9aa0.css.map",
+    "main.8178261e.js.map": "/Portfolio-ReactJs/static/js/main.8178261e.js.map",
     "453.33e67a2a.chunk.js.map": "/Portfolio-ReactJs/static/js/453.33e67a2a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.e2d9adf2.css",
-    "static/js/main.c055e96d.js"
+    "static/css/main.3aed9aa0.css",
+    "static/js/main.8178261e.js"
   ]
 }
